@@ -3,9 +3,9 @@
 WORK_LIMIT_MINUTES = 8 * 60  # 1日の所定の上限（8時間）
 
 
-def to_minutes(hhmm: str) -> int:
-    """"22:30" のような時刻を、0時からの分に直す。"""
-    hours, minutes = hhmm.split(":")
+def to_minutes(time_text: str) -> int:
+    """"22:30" のような時刻の文字列を、0時からの分に直す。"""
+    hours, minutes = time_text.split(":")
     return int(hours) * 60 + int(minutes)
 
 
