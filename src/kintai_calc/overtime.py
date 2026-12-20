@@ -17,3 +17,22 @@ def worked_minutes(start: str, end: str, break_minutes: int) -> int:
 def overtime_minutes(start: str, end: str, break_minutes: int) -> int:
     """8時間を超えた分（残業の分）を返す。"""
     return max(0, worked_minutes(start, end, break_minutes) - WORK_LIMIT_MINUTES)
+
+
+NIGHT_START_MINUTES = 22 * 60  # 深夜の始まり（22時）
+NIGHT_END_MINUTES = 29 * 60  # 深夜の終わり（翌5時）
+
+
+def calc_night_minutes(start: str, end: str, break_minutes: int) -> int:
+    """22時から翌5時までに働いた分（深夜の分）を返す。
+
+    退勤が出勤より前の時刻なら、日をまたいだとみなす。
+    休憩は深夜の時間の外でとる前提で、深夜の分からは引かない。
+    """
+    start_minutes = to_minutes(start)
+    end_minutes = to_minutes(end)
+    if end_minutes <= start_minutes:
+        end_minutes += 24 * 60
+    overlap_start = max(start_minutes, NIGHT_START_MINUTES)
+    overlap_end = min(end_minutes, NIGHT_END_MINUTES)
+    return max(0, overlap_end - overlap_start)
