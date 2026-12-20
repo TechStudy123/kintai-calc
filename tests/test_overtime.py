@@ -15,3 +15,7 @@ def test_no_overtime():
 
 def test_overtime():
     assert overtime_minutes("09:00", "20:00", 60) == 120
+
+
+def test_早く来た分も残業になる():
+    assert overtime_minutes("08:00", "18:00", 60) == 30
